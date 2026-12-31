@@ -1,0 +1,67 @@
+# 版本发布与验收
+
+**简体中文** · [English](release_EN.md)
+
+[首页](../README.md) · [更新记录](../CHANGELOG.md) · [兼容矩阵](compatibility.md)
+
+![核对版本、离线测试、打包校验和硬件验收](assets/release.svg)
+
+## 下载和安装
+
+先确认下载的是哪一种 ZIP。完整解压后，在包含 `sdk` 和 `examples` 的目录执行命令。
+
+| 下载内容 | Python SDK 安装方式 |
+| --- | --- |
+| [ZK 预览版源码 ZIP](https://github.com/Snow-Origin/NeuralBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
+| 完整包 `EmbodiedBand-SDK-0.5.0.zip`，发布后可在 [Releases](https://github.com/Snow-Origin/NeuralBand-SDK/releases) 获取 | 使用下方命令安装包内的预编译闭源 wheel（不含内部源码，安装时需 pySerial）。 |
+
+预览分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README.md) · [快速上手](quick-start.md)
+
+### 从完整包安装 wheel
+
+`sdk/python/dist/` 包含 Windows x64（`win_amd64`）、macOS（`macosx_11_0_arm64` / `macosx_10_15_x86_64`）和 Linux x64（`manylinux_2_28_x86_64`）平台 wheel（`embodiedband-0.5.0-py3-none-<plat>.whl`）。以下命令会自动匹配当前平台：
+
+```powershell
+python -m pip install --find-links ./sdk/python/dist embodiedband
+python examples/python/01_replay.py
+```
+
+若本机已预先安装 pySerial 且处于离线环境，可附加 `--no-index`：
+
+```powershell
+python -m pip install --no-index --find-links ./sdk/python/dist embodiedband
+```
+
+根目录的 `manifest.json` 记录构建提交和验收范围。`SHA256SUMS.txt` 列出包括 manifest 在内的包内文件摘要。校验整个 ZIP 时请与可信渠道提供的 SHA-256 比对。
+
+## 固件、支持与使用范围
+
+[申请固件获取渠道](https://github.com/Snow-Origin/NeuralBand-SDK/issues/new?title=NeuralBand+%E5%9B%BA%E4%BB%B6%E7%94%B3%E8%AF%B7&body=%E8%AE%BE%E5%A4%87%EF%BC%88+NeuralBand+%E6%88%96%E6%8E%A5%E6%94%B6%E5%99%A8%EF%BC%89%0A%E7%A1%AC%E4%BB%B6%E7%89%88%E6%9C%AC%0A%E5%BD%93%E5%89%8D%E5%9B%BA%E4%BB%B6%0A%E7%9B%AE%E6%A0%87%E7%89%88%E6%9C%AC%E6%88%96%E7%94%A8%E9%80%94%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E8%AE%BE%E5%A4%87%E5%9C%B0%E5%9D%80%E3%80%81%E5%BA%8F%E5%88%97%E5%8F%B7%E3%80%81%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E6%88%96%E4%B8%AA%E4%BA%BA%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E3%80%82)时只填设备类型、硬件和固件版本及用途。敏感日志请通过已有产品支持联系人私下提交。公开 Issue 请勿附上设备标识、地址、个人信息或固件。SDK 压缩包不含固件。拿到适配包并与支持方确认目标设备和摘要后，再按[烧录指南](sop/firmware.md)操作。
+
+本版本尚未声明统一的软件许可证。SDK、SnowOrigin Studio、文字、图示和固件的使用与再分发范围需由权利人确认。第三方组件沿用各自许可，分发前应核对实际版本，包含 pySerial、esptool 和 ROS 2 依赖。
+
+## 版本与打包
+
+C/C++、Python 和 ROS 2 使用同一个 SDK 版本号（当前为 **0.5.0**）。硬件、SnowOrigin Studio 和固件单独编号。同步修改[版本矩阵](compatibility.json)、CMake、C 头文件、Python 元数据、ROS 包、指南和更新记录。
+
+使用 Git 干净检出和 Python 3.12，在新目录中构建。脚本会自动过滤内部闭源源码，仅打包对外交付物与防泄漏校验清单：
+
+```powershell
+py -3.12 -m pip install ./sdk/python
+py -3.12 -m unittest discover -s sdk/python/tests
+py -3.12 tools/build_release.py --tag v0.5.0 --out dist/0.5.0
+py -3.12 tools/verify_release.py dist/0.5.0 --tag v0.5.0 --commit (git rev-parse HEAD)
+```
+
+公开前需核对授权、重新安装验证并记录硬件结果。未验项目保留 `pending`。
+
+## 实机验收记录
+
+| 项目 | 至少记录 |
+| --- | --- |
+| 单设备 | 系统、SDK、实际固件、USB 识别、版本、电量、双流计数、重连与缺口 |
+| 双设备 | 对调端口后的手别、单侧掉线、四路时间重叠、同步覆盖率、共同事件测得的偏差和漂移 |
+| 信号检查 | 佩戴方向、静止与动作时的变化、平直通道、量程边界、采样时间异常 |
+| 固件烧录 | 经授权的设备类型、包版本与摘要、写入结果、重启回读、NeuralBand 与接收器分开记录 |
+
+不要把真实设备地址、个人采集数据或原始会话报告直接附到公开发布页。

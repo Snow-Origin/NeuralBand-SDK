@@ -1,0 +1,104 @@
+{
+  "sdk": "0.5.0",
+  "hardware": "V1.68",
+  "firmware": "0.3.7",
+  "firmware_scope": "V1.68 protocol reference, not included",
+  "transport": "usb",
+  "python_transports": [
+    "usb",
+    "ble",
+    "wifi",
+    "ble_dongle",
+    "esp_now"
+  ],
+  "dual_transports": [
+    "usb",
+    "wifi"
+  ],
+  "documented_paths": [
+    "usb",
+    "ble",
+    "wifi",
+    "ble_dongle",
+    "esp_now"
+  ],
+  "protocol_examples": "samples/protocol.json",
+  "python": ">=3.10",
+  "emg": [
+    "R6F2",
+    "ER v2/v3",
+    "BP1",
+    "v2"
+  ],
+  "imu": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "viewer": "SnowOrigin Studio 0.1.0",
+  "viewer_dual_transports": [
+    "usb",
+    "wifi"
+  ],
+  "wifi_ptp": "supported",
+  "hardware_validation": {
+    "single_usb": "pending",
+    "dual_wifi_sync": "pending",
+    "dual_usb_sync": "pending",
+    "wristband_flash": "pending",
+    "dongle_flash": "pending",
+    "electrode_polarity": "pending",
+    "imu_axes": "pending",
+    "wireless_live": "pending",
+    "ros2_live": "pending"
+  },
+  "release_channel": "preview",
+  "c_sdk": {
+    "version": "0.5.0",
+    "standard": "C99",
+    "based_on": "0.4.4",
+    "live_usb": "pending",
+    "receivers": [
+      "usb",
+      "wifi_udp",
+      "ble_notifications",
+      "gateway_usb"
+    ]
+  },
+  "ros2": {
+    "distro": "jazzy",
+    "package": "embodiedband_ros",
+    "version": "0.5.0",
+    "transport": "usb",
+    "dual_transports": [
+      "usb",
+      "wifi"
+    ],
+    "transports": [
+      "usb",
+      "ble",
+      "wifi",
+      "ble_dongle",
+      "esp_now"
+    ]
+  },
+  "electrode_map": "V1.68 candidate",
+  "source_commit": "3aa2d8e5f97398b8c0d82a841e08eeed4d9a3bab",
+  "public_repo": "Snow-Origin/NeuralBand-SDK",
+  "wheels": [
+    "embodiedband-0.5.0-py3-none-macosx_10_15_x86_64.whl",
+    "embodiedband-0.5.0-py3-none-macosx_11_0_arm64.whl",
+    "embodiedband-0.5.0-py3-none-manylinux_2_28_x86_64.whl",
+    "embodiedband-0.5.0-py3-none-win_amd64.whl"
+  ],
+  "c_libs": [
+    "sdk/c/lib/linux-x64/libwrist_sdk.so",
+    "sdk/c/lib/macos-arm64/libwrist_sdk.dylib",
+    "sdk/c/lib/macos-x86_64/libwrist_sdk.dylib",
+    "sdk/c/lib/win-x64/wrist_sdk.dll",
+    "sdk/c/lib/win-x64/wrist_sdk.lib"
+  ]
+}

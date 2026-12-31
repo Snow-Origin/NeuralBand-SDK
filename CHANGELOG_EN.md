@@ -1,0 +1,59 @@
+# Change history
+
+[简体中文](CHANGELOG.md) · **English**
+
+## 0.5.0 · Compiled Core, SnowOrigin Studio & Full-Stack Wi-Fi PTP
+
+- **Compiled C99 Core & Platform Wheels**: Finalized the opaque-handle `wrist_sdk.h` ABI (34 exported symbols), migrated Python to a thin `ctypes` wrapper with prebuilt Windows x64 / macOS (arm64 & x86_64) / Linux x64 wheels, and hardened public release packaging to exclude private source directories.
+- **SnowOrigin Studio Replaces Legacy Viewer**: Removed the legacy PySide6/QML Viewer in favor of native SnowOrigin Studio installers (`.dmg` / `.exe` / `.deb`), defaulting to BLE for single-band and Wi-Fi for dual-band with a custom USB cable interference notice.
+- **Full-Stack Wi-Fi IEEE 1588 PTPv2 Sync**: Added unified Wi-Fi PTP (`0x43` / `0x44` holdover and `sync_source`) across the C core, Python SDK, ROS 2 Jazzy bridge, and SnowOrigin Studio, plus [08_wifi_ptp.py](examples/python/08_wifi_ptp.py), [ptp4l-neuralband.conf](tools/ptp/ptp4l-neuralband.conf), and the [hardware acceptance checklist](docs/sop/hw-acceptance_EN.md).
+- **Branded Official PDF Manuals**: Split and published three branded PDF guides (Device, Studio, and Access & Protocol) and retired legacy low-level wire-format Markdown pages.
+
+## 0.4.8 · Dual Viewer
+
+- [Dual mode](docs/sop/dual-recording_EN.md) supports two USB bands or two ordinary Wi-Fi UDP bands on one computer. Each panel shows 16 EMG channels, input rate, sample count and sample loss. Single mode retains all five links and defaults to direct USB.
+- Choose display and recording scopes independently. Files use reported sides or device A/B when sides match or are unknown. Wi-Fi plots and CSVs handle delayed retransmissions independently.
+- Updated both languages, screenshots and the [recording guide](docs/sop/dual-recording_EN.md). Firmware updates can verify U8 over USB on compatible bands. Physical tests for two-band capture, clock accuracy and flashing are pending.
+
+## 0.4.7 · Two bands on one computer
+
+- [Python dual recording](docs/sop/dual-recording_EN.md) and [ROS 2 dual launch](ros2/README_EN.md) support two ordinary Wi-Fi bands on one computer. Two USB ports remain the default.
+- One UDP listener routes by address. Verify hands before capture and track clocks, gaps and files per band. Use two USB bands or two Wi-Fi bands. Single-band mode retains all five transports.
+
+## 0.4.6 · Wireless capture
+
+- Python and ROS 2 now support BLE, Wi-Fi UDP, BLE Dongle and ESP-NOW Dongle alongside direct USB. USB remains the default.
+- Added address-based discovery, wireless identity checks, F2/F3 reassembly, ER/BP1 decoding, loss recovery and per-link status. [Connection examples](sdk/python/README_EN.md)
+
+## 0.4.5 · Unified SDK bundle
+
+- C/C++, Python and ROS 2 share version 0.4.5 with separate [SDK entry points](sdk/README_EN.md). One ZIP includes the Python wheel and checksums.
+
+- Added [C / C++ SDK](sdk/c/README_EN.md), Linux USB capture and virtual serial testing. Python now exposes serials, full hand codes and optional Q15 recording. Default CSV columns are unchanged.
+
+- Expanded [USB, BLE, Wi-Fi, BLE Dongle and ESP-NOW Dongle protocols](docs/protocol/README_EN.md), shared controls and wire examples. Added wireless hand ID and full code parsing in C.
+
+## 0.2.0a2 · ROS 2 preview
+
+- Added the [Jazzy bridge](ros2/README_EN.md), raw blocks, SI topics, status and a dual launch file.
+- Added a [candidate electrode map](docs/protocol/electrodes_EN.md) and Python conversions. Existing CSV order is unchanged.
+- Added package checks and [firmware request instructions](docs/release_EN.md). Hardware checks remain pending.
+
+## 0.2.0a1 · Wired capture preview
+
+- Added USB discovery, firmware, battery voltage, reported charge and hand queries.
+- Added concurrent left and right band capture, clock exchange and session reports. Original timestamps remain available.
+- Added per-stream stalls, sequence checks, timing checks, sample rates, flat channels and rail detection.
+- Added motion, paired recording and discovery demos, a [release guide](docs/release_EN.md) and [compatibility matrix](docs/compatibility_EN.md).
+- Kept default single-band CSV columns. Example 03 adds `quality.json`, retains incomplete recordings and exits with a nonzero code on integrity failure.
+- Added English guides, diagrams, an English Viewer launcher and English motion prompts.
+
+## 0.1.0.dev0 · Initial preview
+
+- Introduced direct USB instructions, feedback reference, recording and troubleshooting for NeuralBand V1.68.
+- Added Python streaming, synthetic replay, CSV and reconnect examples.
+- Integrated the V1.68 Viewer with direct USB by default, EMG, nine-axis IMU, spectra, SNR and 3D pose.
+- Restored firmware import and separate band and dongle flashing. Run `--install-deps` again when upgrading.
+- Documented USB fields, BLE fragments, receivers and Wi-Fi with illustrated setup and protocol guides.
+
+Hardware verification remains open. See [compatibility](docs/compatibility_EN.md).
